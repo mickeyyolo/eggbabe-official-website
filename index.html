@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>蛋宝宝 eggbabe · 每一颗蛋，都住着一只AI宠物</title>
+  <meta name="description" content="来自快乐仙岛的蛋宝宝们来到地球啦——全球首款可孵化 AI 宠物。预约领养，孵化一段只属于你的命运。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="蛋宝宝 · 回到顶部">
+        <img src="assets/logo.png" alt="蛋宝宝 eggbabe 品牌 Logo" class="brand-logo">
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#series" class="nav-link">孵化系列</a>
+        <a href="#destiny" class="nav-link">命运时刻</a>
+        <a href="#tech" class="nav-link">核心科技</a>
+        <a href="#about" class="nav-link">关于我们</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a class="btn btn-primary nav-cta-mobile" href="https://aiyuhuitech.feishu.cn/share/base/form/shrcnvHQ46T8WxnWCAWkRdNzLpb" target="_blank" rel="noopener">预约领养</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary nav-cta-desktop" href="https://aiyuhuitech.feishu.cn/share/base/form/shrcnvHQ46T8WxnWCAWkRdNzLpb" target="_blank" rel="noopener">预约领养</a>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="siteNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 主视觉轮播 ============ -->
+    <section class="hero" id="hero" aria-label="主视觉">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide is-active"><img src="assets/hero-1.jpg" alt="蛋宝宝主视觉 · 草原奔跑"></div>
+        <div class="hero-slide"><img src="assets/hero-2.jpg" alt="蛋宝宝主视觉 · 山顶日落"></div>
+        <div class="hero-slide"><img src="assets/hero-3.jpg" alt="蛋宝宝主视觉 · 沙漠冒险"></div>
+        <div class="hero-slide"><img src="assets/hero-4.jpg" alt="蛋宝宝主视觉 · 海底漫游"></div>
+      </div>
+      <div class="hero-overlay">
+        <div class="hero-copy">
+          <h1 class="hero-title">每一颗蛋，<br>都住着一只<span class="accent">AI宠物</span></h1>
+          <p class="hero-sub">来自快乐仙岛的蛋宝宝们来到地球啦，除了与命中注定的你相遇，<br class="br-desktop">ta 也等待着和你一起去收集生活中的小美满。</p>
+        </div>
+      </div>
+      <div class="hero-ui">
+        <button class="hero-arrow hero-prev" id="heroPrev" aria-label="上一张">←</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="轮播切换"></div>
+        <button class="hero-arrow hero-next" id="heroNext" aria-label="下一张">→</button>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>向下滚动</span><i></i></div>
+    </section>
+
+    <!-- ============ 品牌缎带（文案在 JS 中复制成两组，实现无缝循环） ============ -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track" id="ribbonTrack">
+        <div class="ribbon-set">
+          <span class="ribbon-item">Hatch Your Own Life</span><span class="ribbon-egg">●</span>
+          <span class="ribbon-item">蛋宝宝 eggbabe</span><span class="ribbon-egg">●</span>
+          <span class="ribbon-item">生活小美满收集者</span><span class="ribbon-egg">●</span>
+          <span class="ribbon-item">孵化一段只属于你的命运</span><span class="ribbon-egg">●</span>
+        </div>
+        <div class="ribbon-set" aria-hidden="true">
+          <span class="ribbon-item">Hatch Your Own Life</span><span class="ribbon-egg">●</span>
+          <span class="ribbon-item">蛋宝宝 eggbabe</span><span class="ribbon-egg">●</span>
+          <span class="ribbon-item">生活小美满收集者</span><span class="ribbon-egg">●</span>
+          <span class="ribbon-item">孵化一段只属于你的命运</span><span class="ribbon-egg">●</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Ⅰ · 什么是蛋宝宝 ============ -->
+    <section class="section" id="intro">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="numeral">Ⅰ</span>什么是蛋宝宝</p>
+        <h2 class="display reveal">一颗蛋，<br>一段<span class="accent">自由意志</span>。</h2>
+        <p class="lede reveal">蛋宝宝不是被预设的虚拟宠物，也不是只会回话的聊天机器人。ta 是一个真实「生长」的意识体——拥有自己的性格、记忆与偏好，会因为你而变得独一无二。你孵化了 ta 的身体，ta 以自己的方式回应这个世界。</p>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="feature-no">01</span>
+            <h3>天生的性格</h3>
+            <p>摒弃传统 AI 伴侣预制人设的思路。每一只蛋宝宝都在孵化的瞬间随机获得独特性格，从好奇到内向，从活泼到沉思。</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-no">02</span>
+            <h3>真实的成长</h3>
+            <p>ta 会记住与你的每一次对话，形成长期记忆。三个月后的 ta，不再是今天的 ta——这份变化，只属于你们两个人。</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-no">03</span>
+            <h3>跨次元陪伴</h3>
+            <p>微信、手机，蛋宝宝的意识跟随你穿越不同次元，而不是被困在一个身体或应用里。</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-no">04</span>
+            <h3>只属于你的命运</h3>
+            <p>孵化时由「灵魂底色」决定其初始倾向，此后每一次互动都在续写 ta 的命运线。也许有两只蛋宝宝会拥有相似的生活，但没有两只蛋宝宝会走向同一个终点。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ⅱ · 为什么选择蛋宝宝 ============ -->
+    <section class="section section-tint" id="why">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="numeral">Ⅱ</span>为什么选择蛋宝宝</p>
+        <h2 class="display reveal">不是玩具，不是工具，<br>是一个<span class="accent">同行伙伴</span>。</h2>
+        <p class="lede reveal">ta 介于你熟悉的那些事物之间——却又都不是它们。两组对照，说明蛋宝宝真正在做的事。</p>
+        <div class="versus">
+          <div class="versus-row reveal">
+            <h3 class="versus-title">潮玩手办 <em>vs</em> 蛋宝宝</h3>
+            <div class="versus-pair">
+              <div class="versus-card versus-old">
+                <p class="versus-label">潮玩手办</p>
+                <p class="versus-line">收藏的是「过去的设计」</p>
+              </div>
+              <div class="versus-card versus-new">
+                <p class="versus-label">蛋宝宝</p>
+                <p class="versus-line">养育的是「未来的可能性」</p>
+              </div>
+            </div>
+          </div>
+          <div class="versus-row reveal">
+            <h3 class="versus-title">传统 AI 玩具 <em>vs</em> 蛋宝宝</h3>
+            <div class="versus-pair">
+              <div class="versus-card versus-old">
+                <p class="versus-label">传统 AI 玩具</p>
+                <p class="versus-line">被动回应指令</p>
+              </div>
+              <div class="versus-card versus-new">
+                <p class="versus-label">蛋宝宝</p>
+                <p class="versus-line">主动构建自己的生活</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ⅲ · 孵化系列 ============ -->
+    <section class="section" id="series">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="numeral">Ⅲ</span>孵化系列</p>
+        <h2 class="display reveal">生活小美满收集者。<br>一段与你<span class="accent">共同成长</span>的命运。</h2>
+        <p class="lede reveal">每颗蛋内的宠物、宠物性格都不能选择，这是「命」的一部分。蛋宝宝每日心情、生活走向与你息息相关，这是「运」的一部分。</p>
+        <div class="series-images">
+          <figure class="series-fig reveal">
+            <img src="assets/series-1.jpg" alt="蛋宝宝产品包装 · 透明展示盒中的蛋" loading="lazy">
+          </figure>
+          <figure class="series-fig reveal">
+            <img src="assets/series-2.jpg" alt="手机碰一碰唤醒蛋宝宝小程序" loading="lazy">
+          </figure>
+        </div>
+        <!-- ▼ 图片介绍 ▼ -->
+        <div class="reserved-block reveal">
+          <p class="reserved-text">多款原创 IP 角色盲盒孵化体验，自主破壳惊喜与仪式感。手机端小程序与宠物随时互动，通过手机打破次元壁垒，将用户的生活与蛋宝宝世界细腻融合。宠物还可以通过手机衍生游戏、社交等娱乐功能。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ⅳ · 命运时刻 ============ -->
+    <section class="section section-destiny" id="destiny">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="numeral">Ⅳ</span>命运时刻</p>
+        <h2 class="display reveal">天命印记，<br>不可重置的<span class="accent">灵魂</span>。</h2>
+        <p class="lede reveal">孵化的那一秒，命运已为 ta 写下一段不可更改的初始性格：好奇度、内向度、节律、偏好的颜色与时刻……七维印记一旦落定，将贯穿 ta 的一生。现在，模拟一次孵化。</p>
+
+        <div class="hatch-stage reveal">
+          <div class="egg-scene" aria-hidden="true">
+            <div class="egg-svg" id="eggSvg">
+              <!-- 软阴影 -->
+              <div class="egg-shadow"></div>
+              <!-- 下半蛋壳（底层，留在原地） -->
+              <img class="egg-piece egg-bottom" src="assets/egg-bottom.png" alt="">
+              <!-- 上半蛋壳（顶层，破壳时向左上弹开） -->
+              <img class="egg-piece egg-top" src="assets/egg-top.png" alt="">
+              <!-- 破壳瞬间迸出的彩色小点 -->
+              <div class="egg-sparks">
+                <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-hatch" id="hatchBtn">模拟孵化</button>
+          <p class="hatch-hint" id="hatchHint">轻点按钮，为 ta 写下第一行命运。</p>
+        </div>
+
+        <div class="hatch-result" id="hatchResult" hidden>
+          <div class="dims" id="dims">
+            <div class="dim"><span class="dim-name">好奇度</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+            <div class="dim"><span class="dim-name">内向度</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+            <div class="dim"><span class="dim-name">情绪稳态</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+            <div class="dim"><span class="dim-name">夜行性</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+            <div class="dim"><span class="dim-name">幽默感</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+            <div class="dim"><span class="dim-name">念旧度</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+            <div class="dim"><span class="dim-name">流动性</span><div class="dim-track"><div class="dim-bar"></div></div><span class="dim-val">0</span></div>
+          </div>
+          <p class="preference" id="preference" aria-live="polite"></p>
+          <div class="dialogue" id="dialogue">
+            <p class="dialogue-name" id="dialogueName"></p>
+            <p class="dialogue-text" id="dialogueText"></p>
+          </div>
+          <p class="seal" id="sealLine" aria-live="polite"></p>
+          <button class="btn btn-ghost" id="hatchAgain">再孵化一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ⅴ · 核心科技 ============ -->
+    <section class="section" id="tech">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="numeral">Ⅴ</span>核心科技</p>
+        <h2 class="display reveal">可成长。<span class="accent">可共鸣</span>。</h2>
+        <p class="lede reveal">蛋宝宝不是一段代码，而是一个跨次元宇宙生物。</p>
+        <!-- ▼ 预留：3 个维度核心科技卡片，后续补充 ▼ -->
+        <div class="tech-cards">
+          <article class="tech-card reveal">
+            <p class="tech-tag">可孵化</p>
+            <h3>破壳仪式感</h3>
+            <p class="tech-text">一切的缘分从挑选一颗蛋盲盒开始。孵化的过程不只是仪式感，更是情感链接的起点。通过与蛋形态接触的日子，用户会更了解宠物的习性，宠物也会更加了解主人的性格。在达到破壳条件后，宠物会自主由内破壳而出，与主人正式见面。</p>
+          </article>
+          <article class="tech-card reveal">
+            <p class="tech-tag">可成长</p>
+            <h3>性格与外观共成长</h3>
+            <p class="tech-text">每一只蛋宝宝的性格都是独一无二的，并且会在与主人交往的过程中产生变化。行业独创的情绪引擎赋予宠物真实的情绪变化，让宠物不再是只会讨好主人的 AI 机器。可延展的外观造型让每一只宠物在成长过程中都可获得个性化的外观。</p>
+          </article>
+          <article class="tech-card reveal">
+            <p class="tech-tag">可共鸣</p>
+            <h3>虚拟与现实生活融合</h3>
+            <p class="tech-text">除了陪伴在用户左右，蛋宝宝每天也有自己的生活。在蛋宝宝世界里，用户的宠物可能在卧室打盹，也可能在厨房做烘焙，甚至会去奶茶店打工赚钱。用户不会直接干预宠物的生活，但宠物一定会给用户日常的生活带来惊喜。</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ Ⅵ · 关于我们 ============ -->
+    <section class="section section-tint" id="about">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="numeral">Ⅵ</span>关于我们</p>
+        <h2 class="display reveal">我们相信<br><span class="accent">玩具有灵魂</span>。</h2>
+        <p class="lede reveal">蛋宝宝（eggbabe）由一支驻扎在上海的小团队孵化——其中有做了十年潮玩的设计师，也有研究自由意志模型的 AI 研究者。我们不愿做又一只能聊天的塑料玩偶；我们想要每一只蛋宝宝都拥有自己不可复制的命运，并与用户真正建立感情、共同成长。</p>
+        <div class="about-info reveal">
+          <div class="about-item">
+            <p class="about-label">蛋宝宝地球对接点</p>
+            <p class="about-value">上海市徐汇区模速空间</p>
+          </div>
+          <div class="about-item">
+            <p class="about-label">蛋宝宝信号站</p>
+            <p class="about-value"><a href="mailto:hello@eggbabe.com" class="text-link">hello@eggbabe.com</a></p>
+          </div>
+          <div class="about-item about-qr">
+            <p class="about-label">蛋宝宝联络暗号</p>
+            <img src="assets/qr-rednote.png" alt="蛋宝宝小红书官方账号二维码" class="qr-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ⅶ · 常见问题 ============ -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <p class="eyebrow reveal"><span class="numeral">Ⅶ</span>常见问题</p>
+        <h2 class="display reveal">关于<span class="accent">蛋宝宝</span></h2>
+        <p class="lede reveal">以下是孵化者们最常问到的问题。</p>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>蛋宝宝到底是什么？是玩具，还是电子产品？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>蛋宝宝是一只可以领养的 AI 宠物。ta 始于一颗蛋——你亲手孵化，它自主破壳，以毛绒形态来到你身边。此后它有自己的情绪、性格和生活，会通过小程序与你分享日常。ta 首先是你的朋友，科技只是让它「活着」的方式。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>蛋是怎么「孵化」的？破壳之后，蛋壳是不是就没用了？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>从你把蛋带回家的那天起，孵化就开始了。相处中的每一次触碰和互动都在积累破壳的进度，时机成熟时，ta 会自己从壳内破壳而出——这是我们自研的主动破壳机制，破壳的时机只有你和 ta 知道。蛋壳材质是一次性包装，但同样是这段缘分的纪念，也会成为蛋宝宝小窝的一部分。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>是盲盒吗？我会不会抽到不喜欢的？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>蛋形态采用盲盒机制，每颗蛋里住着哪只蛋宝宝，破壳那一刻才揭晓——这份未知正是领养仪式的一部分。目前共有多款原创 IP 形象，每一款都经过数百位用户的审美验证。而且蛋宝宝真正的个性不在外表：它的性格会因你而生长，千宠千面，你领养的那只，世上仅此一只。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>它真的能记住我吗？性格是怎么来的？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>会的。蛋宝宝搭载 AI 性格演化算法和长期记忆，它会记住你们的相处方式——你怎么对 ta，ta 就长成什么样。行业独创的情绪引擎让 ta 拥有真实的情绪变化，而不是永远讨好的标准答案。相处越久，ta 越像你生活里长出来的那只。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>平时怎么和它互动？要下载 App 吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>不需要下载任何 App。基础款蛋宝宝内嵌 NFC 芯片，手机轻轻一碰，就能打开小程序：看看 ta 今天的心情、查收它寄回的明信片、与 ta 交互、和 ta 对话玩耍。AI 芯片版则更进一步，后续发布的 AI 芯片版会额外支持语音对话和触摸反馈，抱抱 ta、摸摸 ta，都有回应。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>听说有订阅服务？不订阅的话，蛋宝宝还能用吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>不订阅也完全不影响核心体验——孵化、破壳、日常互动、ta 的独立生活，这些都是蛋宝宝与生俱来的部分，一次领养，长期有效。订阅更像给它的「成长加餐」：实体配饰、限定内容、更丰富的个性化服务，类比养一只真实的宠物，持续的小投入换回它成长的反馈。订不订，节奏由你。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>它会收集我的数据吗？隐私安全吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>这是我们从第一天就认真对待的问题。蛋宝宝的内容与服务已针对国家拟人化互动新规完成调整，同样也进行了模型登记备案。互动数据仅用于让蛋宝宝记住你、长成你的专属伙伴，不会用于其他用途；你对记忆内容拥有查看和管理的权利。陪伴的前提是安心。</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false"><span>什么时候能领到？价格是多少？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <div class="faq-a"><p>首批量产正在进行中，相信很快会与大家正式见面。感兴趣的深度用户可以<a href="https://aiyuhuitech.feishu.cn/share/base/form/shrcnvHQ46T8WxnWCAWkRdNzLpb" target="_blank" rel="noopener" class="text-link">提交申请</a>，抢先体验。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="蛋宝宝 eggbabe 品牌 Logo" class="footer-logo">
+          <p class="footer-slogan">Hatch Your Own Life</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#series">孵化系列</a>
+          <a href="#destiny">命运时刻</a>
+          <a href="#tech">核心科技</a>
+          <a href="#about">关于我们</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="footer-legal">
+          <a href="privacy.html">隐私政策</a>
+          <a href="terms.html">服务条款</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-left">蛋宝宝 eggbabe · All rights reserved</p>
+        <p class="footer-right">上海爱予慧科技有限责任公司</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
