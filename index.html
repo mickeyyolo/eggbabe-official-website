@@ -3,13 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>蛋宝宝 eggbabe · 每一颗蛋，都住着一只AI宠物</title>
-  <meta name="description" content="来自快乐仙岛的蛋宝宝们来到地球啦——全球首款可孵化 AI 宠物。预约领养，孵化一段只属于你的命运。">
+  <title>蛋宝宝 eggbabe 官网｜可孵化的 AI 宠物</title>
+  <meta name="description" content="蛋宝宝（eggbabe）是一款可孵化的 AI 宠物，拥有独特性格和长期记忆，可通过微信小程序互动。了解孵化系列、体验模拟孵化并预约领养。">
+  <link rel="canonical" href="https://eggbabe.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="蛋宝宝 eggbabe">
+  <meta property="og:url" content="https://eggbabe.com/">
+  <meta property="og:title" content="蛋宝宝 eggbabe 官网｜可孵化的 AI 宠物">
+  <meta property="og:description" content="蛋宝宝（eggbabe）是一款可孵化的 AI 宠物，拥有独特性格和长期记忆，可通过微信小程序互动。了解孵化系列、体验模拟孵化并预约领养。">
+  <meta property="og:image" content="https://eggbabe.com/assets/hero-1.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="蛋宝宝主视觉 · 草原奔跑">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "蛋宝宝",
+      "alternateName": "eggbabe",
+      "url": "https://eggbabe.com/",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@type": "Organization",
+        "name": "上海爱予慧科技有限责任公司",
+        "logo": "https://eggbabe.com/assets/logo.png"
+      }
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body id="top">
 
@@ -40,10 +66,10 @@
     <!-- ============ 主视觉轮播 ============ -->
     <section class="hero" id="hero" aria-label="主视觉">
       <div class="hero-slider" id="heroSlider">
-        <div class="hero-slide is-active"><img src="assets/hero-1.jpg" alt="蛋宝宝主视觉 · 草原奔跑"></div>
-        <div class="hero-slide"><img src="assets/hero-2.jpg" alt="蛋宝宝主视觉 · 山顶日落"></div>
-        <div class="hero-slide"><img src="assets/hero-3.jpg" alt="蛋宝宝主视觉 · 沙漠冒险"></div>
-        <div class="hero-slide"><img src="assets/hero-4.jpg" alt="蛋宝宝主视觉 · 海底漫游"></div>
+        <div class="hero-slide is-active"><img src="assets/hero-1.jpg" alt="蛋宝宝主视觉 · 草原奔跑" fetchpriority="high"></div>
+        <div class="hero-slide"><img src="assets/hero-2.jpg" alt="蛋宝宝主视觉 · 山顶日落" fetchpriority="low"></div>
+        <div class="hero-slide"><img src="assets/hero-3.jpg" alt="蛋宝宝主视觉 · 沙漠冒险" fetchpriority="low"></div>
+        <div class="hero-slide"><img src="assets/hero-4.jpg" alt="蛋宝宝主视觉 · 海底漫游" fetchpriority="low"></div>
       </div>
       <div class="hero-overlay">
         <div class="hero-copy">
@@ -82,7 +108,7 @@
       <div class="container">
         <p class="eyebrow reveal"><span class="numeral">Ⅰ</span>什么是蛋宝宝</p>
         <h2 class="display reveal">一颗蛋，<br>一段<span class="accent">自由意志</span>。</h2>
-        <p class="lede reveal">蛋宝宝不是被预设的虚拟宠物，也不是只会回话的聊天机器人。ta 是一个真实「生长」的意识体——拥有自己的性格、记忆与偏好，会因为你而变得独一无二。你孵化了 ta 的身体，ta 以自己的方式回应这个世界。</p>
+        <p class="lede reveal">蛋宝宝（eggbabe）是一款可孵化的 AI 宠物。你可以亲手孵化一颗蛋，见证 ta 自主破壳，再通过微信小程序和 ta 互动。ta 拥有自己的性格、记忆与偏好，会因为你而变得独一无二。</p>
         <div class="feature-grid">
           <article class="feature reveal">
             <span class="feature-no">01</span>
@@ -272,35 +298,35 @@
         <p class="lede reveal">以下是孵化者们最常问到的问题。</p>
         <div class="faq-list" id="faqList">
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>蛋宝宝到底是什么？是玩具，还是电子产品？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>蛋宝宝到底是什么？是玩具，还是电子产品？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>蛋宝宝是一只可以领养的 AI 宠物。ta 始于一颗蛋——你亲手孵化，它自主破壳，以毛绒形态来到你身边。此后它有自己的情绪、性格和生活，会通过小程序与你分享日常。ta 首先是你的朋友，科技只是让它「活着」的方式。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>蛋是怎么「孵化」的？破壳之后，蛋壳是不是就没用了？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>蛋是怎么「孵化」的？破壳之后，蛋壳是不是就没用了？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>从你把蛋带回家的那天起，孵化就开始了。相处中的每一次触碰和互动都在积累破壳的进度，时机成熟时，ta 会自己从壳内破壳而出——这是我们自研的主动破壳机制，破壳的时机只有你和 ta 知道。蛋壳材质是一次性包装，但同样是这段缘分的纪念，也会成为蛋宝宝小窝的一部分。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>是盲盒吗？我会不会抽到不喜欢的？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>是盲盒吗？我会不会抽到不喜欢的？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>蛋形态采用盲盒机制，每颗蛋里住着哪只蛋宝宝，破壳那一刻才揭晓——这份未知正是领养仪式的一部分。目前共有多款原创 IP 形象，每一款都经过数百位用户的审美验证。而且蛋宝宝真正的个性不在外表：它的性格会因你而生长，千宠千面，你领养的那只，世上仅此一只。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>它真的能记住我吗？性格是怎么来的？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>它真的能记住我吗？性格是怎么来的？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>会的。蛋宝宝搭载 AI 性格演化算法和长期记忆，它会记住你们的相处方式——你怎么对 ta，ta 就长成什么样。行业独创的情绪引擎让 ta 拥有真实的情绪变化，而不是永远讨好的标准答案。相处越久，ta 越像你生活里长出来的那只。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>平时怎么和它互动？要下载 App 吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>平时怎么和它互动？要下载 App 吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>不需要下载任何 App。基础款蛋宝宝内嵌 NFC 芯片，手机轻轻一碰，就能打开小程序：看看 ta 今天的心情、查收它寄回的明信片、与 ta 交互、和 ta 对话玩耍。AI 芯片版则更进一步，后续发布的 AI 芯片版会额外支持语音对话和触摸反馈，抱抱 ta、摸摸 ta，都有回应。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>听说有订阅服务？不订阅的话，蛋宝宝还能用吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>听说有订阅服务？不订阅的话，蛋宝宝还能用吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>不订阅也完全不影响核心体验——孵化、破壳、日常互动、ta 的独立生活，这些都是蛋宝宝与生俱来的部分，一次领养，长期有效。订阅更像给它的「成长加餐」：实体配饰、限定内容、更丰富的个性化服务，类比养一只真实的宠物，持续的小投入换回它成长的反馈。订不订，节奏由你。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>它会收集我的数据吗？隐私安全吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>它会收集我的数据吗？隐私安全吗？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>这是我们从第一天就认真对待的问题。蛋宝宝的内容与服务已针对国家拟人化互动新规完成调整，同样也进行了模型登记备案。互动数据仅用于让蛋宝宝记住你、长成你的专属伙伴，不会用于其他用途；你对记忆内容拥有查看和管理的权利。陪伴的前提是安心。</p></div>
           </div>
           <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false"><span>什么时候能领到？价格是多少？</span><i class="faq-icon" aria-hidden="true"></i></button>
+            <button class="faq-q" disabled><span>什么时候能领到？价格是多少？</span><i class="faq-icon" aria-hidden="true"></i></button>
             <div class="faq-a"><p>首批量产正在进行中，相信很快会与大家正式见面。感兴趣的深度用户可以<a href="https://aiyuhuitech.feishu.cn/share/base/form/shrcnvHQ46T8WxnWCAWkRdNzLpb" target="_blank" rel="noopener" class="text-link">提交申请</a>，抢先体验。</p></div>
           </div>
         </div>
@@ -336,6 +362,6 @@
   </footer>
 
   <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

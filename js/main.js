@@ -142,23 +142,30 @@
     var revObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
-          en.target.classList.add("is-in");
+          en.target.classList.remove("is-pending");
           revObserver.unobserve(en.target);
         }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    reveals.forEach(function (el) { revObserver.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
+    reveals.forEach(function (el) {
+      revObserver.observe(el);
+      el.classList.add("is-pending");
+    });
   }
 
   /* ---------- FAQ 手风琴 ---------- */
   document.querySelectorAll(".faq-item").forEach(function (item) {
     var btn = item.querySelector(".faq-q");
+    var answer = item.querySelector(".faq-a");
     btn.addEventListener("click", function () {
-      var open = item.classList.toggle("is-open");
+      var open = btn.getAttribute("aria-expanded") === "false";
+      item.classList.add("is-animated");
       btn.setAttribute("aria-expanded", String(open));
+      answer.inert = !open;
     });
+    btn.setAttribute("aria-expanded", "false");
+    answer.inert = true;
+    btn.disabled = false;
   });
 
   /* ---------- 命运时刻 · 模拟孵化 ---------- */

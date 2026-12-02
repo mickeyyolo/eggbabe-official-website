@@ -806,7 +806,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--font-display);
   transition: color 0.2s ease;
 }
-.faq-q:hover { color: var(--ink-faint); }
+.faq-q:not(:disabled):hover { color: var(--ink-faint); }
+.faq-q:disabled { cursor: default; }
+.faq-q:disabled .faq-icon { visibility: hidden; }
 .faq-icon {
   flex: none;
   position: relative;
@@ -828,17 +830,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .faq-q[aria-expanded="true"] .faq-icon::after { transform: translateY(-50%) rotate(0deg); }
 .faq-a {
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-rows: 1fr;
+}
+.faq-item.is-animated .faq-a {
   transition: grid-template-rows 0.4s var(--ease-header);
 }
 .faq-a > p {
   overflow: hidden;
   color: var(--ink-soft);
-  padding-right: 40px;
+  padding: 0 40px 26px 0;
   font-size: 15.5px;
 }
-.faq-item.is-open .faq-a { grid-template-rows: 1fr; }
-.faq-item.is-open .faq-a > p { padding-bottom: 26px; }
+.faq-q[aria-expanded="false"] + .faq-a { grid-template-rows: 0fr; }
+.faq-q[aria-expanded="false"] + .faq-a > p { padding-bottom: 0; }
 
 /* ---------- 页脚 ---------- */
 .site-footer {
@@ -895,13 +899,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* ---------- 滚动显现 ---------- */
 .reveal {
-  opacity: 0;
-  transform: translateY(36px);
   transition: opacity 0.7s ease, transform 0.7s var(--ease-header);
   transition-delay: var(--d, 0s);
   will-change: opacity, transform;
 }
-.reveal.is-in { opacity: 1; transform: translateY(0); }
+.reveal.is-pending { opacity: 0; transform: translateY(36px); }
 /* ---------- 响应式 ---------- */
 @media (max-width: 960px) {
   .tech-cards { grid-template-columns: 1fr; }
@@ -955,7 +957,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
-  .feature:nth-child(even).reveal.is-in { transform: none; }
+  .reveal.is-pending { opacity: 1; transform: none; }
   .ribbon-track { animation: none; }
 }
