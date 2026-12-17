@@ -237,12 +237,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   text-align: left;
   /* 左右留白与下方各板块内容网格（min(1200px, 100%-48px)）对齐 */
   padding: calc(var(--header-h) + clamp(96px, 20vh, 220px)) max(24px, calc((100% - 1200px) / 2)) 160px;
-  background: linear-gradient(to bottom, rgba(251, 248, 241, 0.55), rgba(251, 248, 241, 0.10) 38%, rgba(62, 56, 47, 0.22) 100%);
+  background: linear-gradient(100deg, rgba(36, 29, 19, .54), rgba(36, 29, 19, .26) 48%, transparent 85%);
 }
 .hero-title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-size: clamp(1.55rem, calc((100vw - 56px) / 10.5), 5rem);
   line-height: 1.18;
   letter-spacing: 0.02em;
   color: var(--cream);

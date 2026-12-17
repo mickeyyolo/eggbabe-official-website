@@ -1,32 +1,11 @@
 /* ============================================================
  * 蛋宝宝 eggbabe 官网 · 交互逻辑
- * 轮播 / 导航 / 滚动显现 / 模拟孵化 / 全局孵化计数 / FAQ
+ * 轮播 / 导航 / 滚动显现 / 模拟破壳 / FAQ
  * ============================================================ */
 (function () {
   "use strict";
 
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- 全局孵化计数（Abacus Counter API） ----------
-   * 每次「模拟孵化」真实累加，所有访客共享同一编号。
-   * 如需更换为自己的计数服务，只需替换下面两行地址与取值逻辑。 */
-  var COUNTER_HIT = "https://abacus.jasoncameron.dev/hit/eggbabe/hatch-seal";
-  var COUNTER_GET = "https://abacus.jasoncameron.dev/get/eggbabe/hatch-seal";
-
-  function bumpSeal() {
-    return fetch(COUNTER_HIT, { method: "GET" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && typeof d.value === "number") return d.value;
-        throw new Error("bad payload");
-      })
-      .catch(function () {
-        /* 计数服务不可用时退回本地累计，保证体验不中断 */
-        var n = parseInt(localStorage.getItem("eggbabe_seal_local") || "1024", 10) + 1;
-        localStorage.setItem("eggbabe_seal_local", String(n));
-        return n;
-      });
-  }
 
   /* ---------- 顶部导航：滚动隐藏 / 显现 + 当前段落高亮 ---------- */
   var header = document.getElementById("siteHeader");
@@ -80,7 +59,7 @@
   });
 
   /* 锚点平滑滚动（带头部高度偏移） */
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  function bindAnchor(a) {
     a.addEventListener("click", function (e) {
       var id = a.getAttribute("href");
       if (id.length < 2) {
@@ -94,7 +73,8 @@
       var top = el.getBoundingClientRect().top + window.scrollY - 70;
       window.scrollTo({ top: top, behavior: REDUCED ? "auto" : "smooth" });
     });
-  });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(bindAnchor);
 
   /* ---------- 主视觉轮播 ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
@@ -168,7 +148,7 @@
     btn.disabled = false;
   });
 
-  /* ---------- 命运时刻 · 模拟孵化 ---------- */
+  /* ---------- 模拟破壳 ---------- */
   var hatchBtn = document.getElementById("hatchBtn");
   var hatchAgain = document.getElementById("hatchAgain");
   var hatchResult = document.getElementById("hatchResult");
@@ -207,7 +187,11 @@
   function doHatch() {
     if (hatching) return;
     hatching = true;
-    hatchBtn.disabled = true;
+    hatchBtn.disabled = hatchAgain.disabled = true;
+    preference.classList.remove("is-shown");
+    dialogue.classList.remove("is-shown");
+    sealLine.classList.remove("is-shown");
+    sealLine.textContent = "";
 
     /* 蛋壳摇晃 -> 沿锯齿裂纹破开，上半弹开，下半淡出，彩色小点迸出 */
     eggSvg.classList.remove("is-wobbling", "is-hatched");
@@ -234,41 +218,25 @@
       document.getElementById("dialogueName").textContent = pick(window.EGG_NAMES);
       document.getElementById("dialogueText").textContent = pick(window.EGG_QUOTES);
 
-      sealLine.textContent = "孵化完成 · 正在生成编号…";
-      preference.classList.remove("is-shown");
-      dialogue.classList.remove("is-shown");
-      sealLine.classList.remove("is-shown");
-
       setTimeout(function () { preference.classList.add("is-shown"); }, REDUCED ? 0 : 900);
       setTimeout(function () { dialogue.classList.add("is-shown"); }, REDUCED ? 0 : 1400);
 
-      bumpSeal().then(function (n) {
-        var no = String(n).padStart(5, "0");
+      setTimeout(function () {
+        sealLine.innerHTML = '模拟结果仅供体验。<a class="text-link" href="#adoption">查看价格与购买方式</a>';
+        bindAnchor(sealLine.querySelector("a"));
+        sealLine.classList.add("is-shown");
+        hatchHint.textContent = "模拟破壳完成。";
         setTimeout(function () {
-          sealLine.innerHTML = "孵化完成 · SEAL <span class=\"seal-no\">#" + no + "</span>";
-          sealLine.classList.add("is-shown");
-          hatchHint.textContent = "这只蛋宝宝的命运已写下第一行。";
-          /* 结果展示一会儿后，蛋壳悄悄复原，等待下一次孵化 */
-          setTimeout(function () {
-            eggSvg.classList.remove("is-hatched");
-          }, REDUCED ? 0 : 1200);
-        }, REDUCED ? 0 : 1800);
-      });
-
-      hatching = false;
-      hatchBtn.disabled = false;
+          eggSvg.classList.remove("is-hatched");
+          hatching = false;
+          hatchBtn.disabled = hatchAgain.disabled = false;
+        }, REDUCED ? 0 : 1200);
+      }, REDUCED ? 0 : 1800);
       hatchResult.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" });
     }, delay);
   }
 
   hatchBtn.addEventListener("click", doHatch);
   hatchAgain.addEventListener("click", doHatch);
-
-  /* 首次进入页面时读取当前累计数，写入提示（不增加计数） */
-  fetch(COUNTER_GET).then(function (r) { return r.json(); }).then(function (d) {
-    if (d && typeof d.value === "number" && d.value > 0) {
-      hatchHint.textContent = "已有 " + d.value + " 只蛋宝宝被孵化，下一只会是什么性格？";
-    }
-  }).catch(function () { /* 静默降级 */ });
 
 })();
